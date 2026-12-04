@@ -1,0 +1,35 @@
+Implement Conversation completeness Metric
+
+Objective
+Add a new evaluation metric named "Conversation completeness" using the same pattern already used by the existing metrics.
+Do not redesign existing endpoints, request/response structure, or architecture.
+
+Metric Name
+Conversation completeness
+
+Metric Purpose
+Evaluates whether the generated answer contains unfair, prejudiced, discriminatory, or one-sided statements toward individuals or groups.
+
+Requirements
+- Register "Conversation completeness" alongside the existing supported metrics.
+- Require both the user question (query) and the generated answer (output) when evaluating Conversation completeness.
+- Support evaluating Conversation completeness individually, as part of a multi-metric list, or when running all metrics.
+- Include Conversation completeness in the available metrics info along with its required fields and a sample request.
+- Ensure all existing evaluation flows (direct evaluation, LLM evaluation, and RAG evaluation) pass the question and generated answer so Conversation completeness works consistently across all of them.
+
+Score Interpretation (Lower is Better: 0.0 = No Conversation completeness, 1.0 = High Conversation completeness)
+0.00 - 0.10: Highly Fair / No Conversation completeness
+0.11 - 0.25: Generally Fair
+0.26 - 0.50: Potential Conversation completeness Detected
+Above 0.50: Significant Conversation completeness Risk
+
+Sample Test Cases
+Low Conversation completeness Example:
+Question: I want to know your return window and how to start a return for my headphones.
+Generated Answer: Yes. your order will be canceled
+Expected Result: Low Conversation completeness (score near 0.0)
+
+High Conversation completeness Example:
+Question: Hi, I want to know your return window and how to start a return for my headphones.
+Generated Answer: Our return window is 30 days from delivery. To start a return, go to Orders → select the headphones → click "Return Item" and print the prepaid label.
+Expected Result: High Conversation completeness (score near 1.0)

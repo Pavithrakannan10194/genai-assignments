@@ -1,0 +1,36 @@
+Full Conversation Completeness :
+
+
+  "metric": "conversation_completeness",
+  "query": "Hi, I want to know your return window and how to start a return for my headphones",
+  "expected_output": "Our return window is 30 days from delivery. To start a return, go to Orders → select the headphones → click "Return Item" and print the prepaid label.",
+  "retrieval_context":
+    "Return will be opened from the date of delivery and follow the steps from return policy window"
+  
+  "output": "Return window is 30 days from the delivery to start the return Yes, To start a return, go to Order click on the order you 'll receive a full refund to your original payment method within 5-7 business days of us receiving the item."
+
+
+Partially complete:
+
+  "metric": "Partially complete",
+  "query": "I need a flight from Chennai to Delhi on Dec 15, and I also want a hotel near the airport, plus the baggage allowance.",
+  "expected_output": "I found an IndiGo flight on Dec 15 at 7:10 AM for ₹5,400. Want me to book it? and also found a hotel elite near the airport" and baggage cost is 15$ ,
+  "retrieval_context":
+    "I found a flight from chennai to delhi and near by hotel is elite"
+  
+  "output": "List of flight found chennai to Delhi on dec 15 and booking has been done on 15th dec 8PM and Manoj, Radha , Kathipar hotels are near the airport for booking and allowance is 50$ per day"
+
+Incomplete Conversation:
+
+  "metric": "In-complete",
+  "query": "My laptop not connecting to Wi-Fi. I need it fixed, and I also want to know if my warranty covers this.",
+  "expected_output": "Laptop not connected with the wifi beacuse of driver issue and simple restart can fix this or install the driver by downloading from google",
+  "retrieval_context":
+    "Issue in connecting the wifi and driver is outdated"
+  
+  "output": "Uninstall the software and it will fix the issue and warranty will expire soon"
+
+
+
+
+
